@@ -1,0 +1,51 @@
+1, User Registration & Login Table
+This table is used for both user registration and login. It stores all essential user details including their contact information, credentials, profile content, and social links.
+
+CREATE TABLE portfolio.register (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  username VARCHAR(50) NOT NULL,
+  contactno VARCHAR(15) NOT NULL,
+  email VARCHAR(50) NOT NULL,
+  password VARCHAR(50) NOT NULL,
+  professional TEXT,
+  bio TEXT,
+  skill TEXT,
+  about TEXT,
+  linkedin VARCHAR(200),
+  github VARCHAR(200),
+  photo LONGBLOB,
+  PRIMARY KEY (id),
+  UNIQUE KEY contactno (contactno),
+  UNIQUE KEY email (email)
+);
+
+
+2, Projects Created by Users
+Each user can add multiple projects, which are saved in this table. It links back to the register table via the user_id foreign key (manually maintained).
+
+CREATE TABLE portfolio.projects (
+  id INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT(10) UNSIGNED NOT NULL,
+  title VARCHAR(145),
+  description TEXT,
+  link VARCHAR(245) NOT NULL,
+  PRIMARY KEY (id)
+);
+
+
+3,  project_images – Storing Multiple Images Per Project
+This table stores the image files (as BLOBs) associated with each project. Each project can have multiple images.
+
+CREATE TABLE portfolio.project_images (
+  id INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  project_id INT(10) UNSIGNED NOT NULL,
+  image LONGBLOB,
+  PRIMARY KEY (id)
+);
+
+
+register → User info + login credentials
+
+projects.user_id → register.id
+
+project_images.project_id → projects.id

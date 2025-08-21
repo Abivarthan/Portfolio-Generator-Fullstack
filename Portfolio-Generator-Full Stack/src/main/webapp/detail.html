@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <style>
+    :root {
+      --primary-color: #4a90e2;
+      --primary-dark: #2a6fc9;
+      --bg-dark: #1A1C29;
+      --bg-light: #2A2D3F;
+      --text-light: #F5F5F7;
+      --text-muted: #B0B0B0;
+      --shadow: 0 4px 10px rgba(0,0,0,0.2);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .nav-bar h1 {
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+    .home-btn {
+      background: var(--primary-color);
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .home-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(74, 144, 226, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.2rem;
+      color: var(--text-light);
+    }
+
+    form {
+      background: var(--bg-light);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-light);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1rem;
+      border: 1px solid #3D4052;
+      border-radius: 8px;
+      background-color: #3D4052;
+      color: var(--text-light);
+      transition: var(--transition);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    input[type="file"] {
+      padding: 10px;
+      background: transparent;
+      border: 1px dashed #4a90e2;
+    }
+
+    .submit-btn {
+      background: var(--primary-color);
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(74, 144, 226, 0.3);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .project-group {
+      border: 1px solid #3D4052;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      background: rgba(61, 64, 82, 0.3);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 600,
+      'GRAD' 0,
+      'opsz' 24
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 10px;
+      }
+      
+      form {
+        padding: 20px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-bar">
+      <h1>Portfolio-Generator</h1>
+      <button class="home-btn" onclick="window.location.href='home.jsp'">
+        <i class="fas fa-home"></i> Home
+      </button>
+    </div>
+
+    <h1>Enter Portfolio Details</h1>
+
+    <form action="profile" method="post" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" name="username" id="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="title">Professional Title</label>
+        <input type="text" name="professional" id="title" placeholder="e.g., Web Developer" required />
+      </div>
+
+      <div class="form-group">
+        <label for="photo">Upload Your Photo</label>
+        <input type="file" id="photo" name="photo" accept="image/*" required>
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Short Bio</label>
+        <textarea id="bio" name="bio" rows="3" placeholder="Write a short professional bio..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="skills">Skills (comma separated)</label>
+        <input type="text" id="skills" name="skill" placeholder="e.g., HTML, CSS, JavaScript" required />
+      </div>
+
+      <div class="form-group">
+        <label for="about">About Section</label>
+        <textarea id="about" name="about" rows="5" placeholder="Write about yourself including education, internships, and work experience..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" name="contactno" required />
+      </div>
+
+      <div class="form-group">
+        <label for="linkedin">LinkedIn URL</label>
+        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile" />
+      </div>
+
+      <div class="form-group">
+        <label for="github">GitHub URL</label>
+        <input type="url" id="github" name="github" placeholder="https://github.com/yourusername" />
+      </div>
+
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-magic"></i> Generate Portfolio
+      </button>
+    </form>
+  </div>
+
+  <script>
+    // Add any necessary JavaScript here
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
